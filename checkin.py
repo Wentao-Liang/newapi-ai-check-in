@@ -764,6 +764,9 @@ class CheckIn:
 
             # 检查签到结果
             message = json_data.get("message", json_data.get("msg", ""))
+            if message == "Already checked in today":
+                print(f"ℹ️ {self.account_name}: {message}")
+                return {"success": True, "message": message}
 
             if (
                 json_data.get("ret") == 1
