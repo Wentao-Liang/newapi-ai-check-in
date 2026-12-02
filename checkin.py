@@ -1106,6 +1106,8 @@ class CheckIn:
                     check_in_result = self.execute_check_in(session, headers, api_user)
                     if not check_in_result.get("success"):
                         return False, {"error": check_in_result.get("error", "Check-in failed")}
+                    if self.provider_config.name == "isrc":
+                        return True, {**check_in_result, "display": check_in_result["message"]}
             else:
                 print(f"ℹ️ {self.account_name}: Check-in completed automatically (triggered by user info request)")
 
